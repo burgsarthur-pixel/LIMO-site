@@ -1,20 +1,28 @@
 {
   "path": "js/render/renderer.js",
   "base_sha256": "3ead21e85d849bd6e2d81f501e86b43e04e559c233412b571d7c5ce60298e17b",
-  "result_sha256": "9594f647cca78ea282398f255c06f56794f91a98e319559513f444d0d5d17798",
+  "result_sha256": "f67f5080d04e8f62912acbaddb8467b57f90e2c66b254b75fbac8d31d559b64c",
   "operations": [
     {
       "start": 26,
       "end": 27,
       "new": [
-        "import { normalizarDepth, depthPadrao } from './depth-config.js';\n"
+        "import { normalizarDepth, depthPadrao, depthEfetivaDaSala } from './depth-config.js';\n"
+      ]
+    },
+    {
+      "start": 550,
+      "end": 551,
+      "new": [
+        "    const depthSala = depthEfetivaDaSala(game.roomData?.id, game.roomData?.depth);\n",
+        "    const dep = this._profundidade(depthSala, this._tema, dbgR, { W: mapa.pixelWidth, H: mapa.pixelHeight });\n"
       ]
     },
     {
       "start": 776,
       "end": 777,
       "new": [
-        "   * ORGANIC DEPTH (2.5D, v1.38): estado efetivo da sala; sem `depth`, usa o padr\u00e3o visual volume+sombra.\n"
+        "   * ORGANIC DEPTH (2.5D, v1.38): estado efetivo da sala; sem `depth`, usa o padrão visual volume+sombra.\n"
       ]
     },
     {
@@ -22,7 +30,7 @@
       "end": 782,
       "new": [
         "    if (this.config.render.depth === false) return null;\n",
-        "    // Salas antigas tamb\u00e9m recebem o volume/sombra visual padr\u00e3o, sem tocar no JSON delas.\n",
+        "    // Salas antigas também recebem o volume/sombra visual padrão, sem tocar no JSON delas.\n",
         "    if (raw == null) { this._depthDefault ||= depthPadrao(); raw = this._depthDefault; }\n",
         "    if (typeof raw !== 'object' || Array.isArray(raw)) return null;\n"
       ]
