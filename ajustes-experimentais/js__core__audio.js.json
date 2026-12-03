@@ -1,0 +1,86 @@
+{
+  "path": "js/core/audio.js",
+  "base_sha256": "2ba1a6215f56c603b5fc56106243934dfa3dce8239902ff8d8510625d8884874",
+  "result_sha256": "43ca0b0cce2fa50d52bd4b76d5c7218658d1434e73d417a630420b2128686b7b",
+  "operations": [
+    {
+      "start": 93,
+      "end": 94,
+      "new": [
+        "    this.mudo = false; this._ativado = false; try { this.mudo = this.storage?.getItem(CHAVE) === '1'; } catch { /* storage indispon\u00edvel */ }\n"
+      ]
+    },
+    {
+      "start": 96,
+      "end": 98,
+      "new": [
+        "  /** Prepara sem fontes ou som; o gesto continua necess\u00e1rio para ativar. */\n",
+        "  preparar() {\n"
+      ]
+    },
+    {
+      "start": 100,
+      "end": 101,
+      "new": [
+        "      if (!this.ctx) { this.ctx = this.factory(); this.master = this.ctx.createGain(); this.master.gain.value = 0; this.master.connect(this.ctx.destination); this._montarBusMusica(); }\n",
+        "      return true;\n",
+        "    } catch { try { this.ctx?.close?.(); } catch {} this.ctx = null; this.master = null; this.bus = null; return false; }\n",
+        "  }\n",
+        "\n",
+        "  /** Chamar diretamente a partir de um gesto do jogador (toque/tecla). */\n",
+        "  desbloquear() {\n",
+        "    if (!this.preparar()) return false;\n",
+        "    try {\n"
+      ]
+    },
+    {
+      "start": 102,
+      "end": 103,
+      "new": [
+        "      const pronto = () => { this._ativado = true; this.master.gain.value = this.mudo ? 0 : (this.pausado ? this.volume * 0.3 : this.volume); if (this.bioma) { const b = this.bioma; this.bioma = null; this.setBioma(b); } if (!this.mudo && !this._confirmouSom) { this._confirmouSom = true; this.tocar('teste_audio'); } };\n"
+      ]
+    },
+    {
+      "start": 105,
+      "end": 106,
+      "new": [
+        "    } catch { return false; }\n"
+      ]
+    },
+    {
+      "start": 110,
+      "end": 111,
+      "new": [
+        "    if (this.master) this.master.gain.setTargetAtTime(!this._ativado || this.mudo ? 0 : (this.pausado ? this.volume * 0.3 : this.volume), this.ctx.currentTime, 0.05);\n"
+      ]
+    },
+    {
+      "start": 134,
+      "end": 135,
+      "new": [
+        "    if (!this.ctx || !this._ativado) return;         // antes do gesto: guarda e aplica em desbloquear()\n"
+      ]
+    },
+    {
+      "start": 233,
+      "end": 234,
+      "new": [
+        "    if (!this.ctx || !this._ativado || this.mudo) return;\n"
+      ]
+    },
+    {
+      "start": 243,
+      "end": 244,
+      "new": [
+        "    if (!this.ctx || !this._ativado || this.mudo) return;\n"
+      ]
+    },
+    {
+      "start": 311,
+      "end": 312,
+      "new": [
+        "    if (!this.ctx || !this._ativado || this.mudo) return;\n"
+      ]
+    }
+  ]
+}

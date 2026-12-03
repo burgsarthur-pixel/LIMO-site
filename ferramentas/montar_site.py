@@ -19,6 +19,32 @@ with zipfile.ZipFile(PACKAGE) as archive:
         shutil.rmtree(OUT)
     OUT.mkdir()
     archive.extractall(OUT)
+# Aplica diferenças versionadas só à cópia pública; falha se a base divergir.
+import hashlib
+import json
+for patch_file in sorted((ROOT / 'ajustes-experimentais').glob('*.json')):
+    patch = json.loads(patch_file.read_text(encoding='utf-8'))
+    rel = PurePosixPath(patch['path'])
+    if rel.is_absolute() or '..' in rel.parts or '\\' in patch['path']:
+        raise SystemExit('Caminho de ajuste inseguro')
+    target = OUT / 'jogo' / rel
+    original = target.read_bytes()
+    if hashlib.sha256(original).hexdigest() != patch['base_sha256']:
+        raise SystemExit(f'Base divergente: {rel}')
+    lines = original.decode('utf-8').splitlines(keepends=True)
+    operations = patch['operations']
+    previous = len(lines)
+    for op in reversed(operations):
+        start, end = op['start'], op['end']
+        if not (0 <= start <= end <= previous):
+            raise SystemExit(f'Ajuste inválido: {rel}')
+        lines[start:end] = op['new']
+        previous = start
+    result = ''.join(lines).encode('utf-8')
+    if hashlib.sha256(result).hexdigest() != patch['result_sha256']:
+        raise SystemExit(f'Resultado divergente: {rel}')
+    target.write_bytes(result)
+
 # A página inicial versionada no repositório prevalece sobre a do pacote.
 shutil.copyfile(ROOT / 'index.html', OUT / 'index.html')
 print(f'Site montado: {len(names)} arquivos')
