@@ -1,13 +1,13 @@
 {
   "path": "js/render/depth-config.js",
   "base_sha256": "8faf27eaf354791880a375dd5108ba5c8e42957b33ff61f305c1a6fe6e5b4149",
-  "result_sha256": "3cce181ffc13188cbdaef61df347c2fc6c2f09ec38084c7fdc2f24ae0acedbfa",
+  "result_sha256": "4e1bcc56792ba8254e9415c26a6f6d7da1d130a5aeac5b6de567170d68b90849",
   "operations": [
     {
       "start": 2,
       "end": 3,
       "new": [
-        "// Bloco OPCIONAL `depth` no JSON da sala. Sem bloco: o runtime usa volume+sombra padr\u00e3o sem gravar/reescrever a sala.\n"
+        "// Bloco OPCIONAL `depth` no JSON da sala. Sem bloco: o runtime usa volume+sombra padrão sem gravar/reescrever a sala.\n"
       ]
     },
     {
@@ -21,6 +21,35 @@
         "  volume: { ativo: true, forca: 1, espessura: 2, sombra: true, ambiente: true },\n",
         "  parallax: { ativo: false, substituiFundo: false, camadas: [] },\n",
         "});\n"
+      ]
+    },
+    {
+      "start": 32,
+      "end": 32,
+      "new": [
+        "\n",
+        "// A Câmara começa com o preset Raízes sem gravá-lo no mapa ou no save. O objeto estável\n",
+        "// evita renormalizar a configuração em todo quadro (o renderer usa WeakMap por identidade).\n",
+        "const PRESET_RAIZES_INICIAL = PRESETS.raizes();\n",
+        "/** Configuração efetiva: mantém sempre qualquer bloco autoral; só injeta o preset se a sala inicial não tiver `depth`. */\n",
+        "export function depthEfetivaDaSala(roomId, raw) {\n",
+        "  if (raw != null) return raw;\n",
+        "  return roomId === 'raizes_camara' ? PRESET_RAIZES_INICIAL : null;\n",
+        "}\n"
+      ]
+    },
+    {
+      "start": 70,
+      "end": 70,
+      "new": [
+        "  // Um bloco depth ativa volume/sombra por padrão; só `ativo:false` ou `sombra:false` os desliga explicitamente.\n"
+      ]
+    },
+    {
+      "start": 71,
+      "end": 72,
+      "new": [
+        "    ativo: v.ativo !== false, forca: clamp(v.forca, 0, 1.5, 1), espessura: Math.round(clamp(v.espessura, 0, 3, 2)),\n"
       ]
     }
   ]
