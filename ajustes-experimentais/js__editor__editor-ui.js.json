@@ -1,0 +1,52 @@
+{
+  "path": "js/editor/editor-ui.js",
+  "base_sha256": "1ff16a0980bfe414a5df2b494c34d2b541904a5d587fcceb96ab43ebdddc4753",
+  "result_sha256": "0e9a75990d5044fbf728bbec0b28e4d3d5c90f0e11790e70101b4837b5caa08d",
+  "operations": [
+    {
+      "start": 3,
+      "end": 4,
+      "new": [
+        "import { PRESETS as PRESETS_DEPTH, presetSoVolume, depthPadrao, PLANOS as PLANOS_DEPTH, MOTIVOS as MOTIVOS_DEPTH, MAX_CAMADAS as MAX_CAMADAS_DEPTH } from '../render/depth-config.js';\n"
+      ]
+    },
+    {
+      "start": 152,
+      "end": 153,
+      "new": [
+        "  // --- 2.5D visual: volume + sombra s\u00e3o padr\u00e3o efetivo; o parallax s\u00f3 \u00e9 ligado por configura\u00e7\u00e3o expl\u00edcita. ---\n"
+      ]
+    },
+    {
+      "start": 155,
+      "end": 157,
+      "new": [
+        "  const dpAtual = () => (model.depth ? JSON.parse(JSON.stringify(model.depth)) : depthPadrao());\n",
+        "  const dpMudar = (fn) => { const d = dpAtual(); fn(d); const r = model.setDepth(d); if (!r.ok) dizer(r.errors[0], 'erro'); refreshDepth(); };\n"
+      ]
+    },
+    {
+      "start": 159,
+      "end": 160,
+      "new": [
+        "    const salvo = model ? model.depth : null; const json = JSON.stringify(salvo); if (json === dpJson) return; dpJson = json;\n",
+        "    const d = salvo || depthPadrao(); const v = d.volume || {}; const p = d.parallax || { camadas: [] };\n",
+        "    const estadoVolume = v.ativo === false ? 'volume desativado (sombra sem efeito)' : v.sombra === false ? 'volume ativo, sombra desativada' : 'volume + sombra ativos';\n"
+      ]
+    },
+    {
+      "start": 162,
+      "end": 162,
+      "new": [
+        "    dpCorpo.appendChild(h('div', { class: 'ed-msg', text: salvo ? `Configura\u00e7\u00e3o salva: ${estadoVolume}.` : `Padr\u00e3o ativo: ${estadoVolume}. Parallax s\u00f3 quando configurado; JSON sem bloco depth.` }));\n"
+      ]
+    },
+    {
+      "start": 164,
+      "end": 167,
+      "new": [
+        "      botao('Restaurar padr\u00e3o', 'depth-remover', () => { model.setDepth(null); refreshDepth(); }, 'Remove ajustes salvos; volume e sombra padr\u00e3o continuam ativos')));\n"
+      ]
+    }
+  ]
+}
