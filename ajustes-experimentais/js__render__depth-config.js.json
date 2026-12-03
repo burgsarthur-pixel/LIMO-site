@@ -1,0 +1,27 @@
+{
+  "path": "js/render/depth-config.js",
+  "base_sha256": "8faf27eaf354791880a375dd5108ba5c8e42957b33ff61f305c1a6fe6e5b4149",
+  "result_sha256": "3cce181ffc13188cbdaef61df347c2fc6c2f09ec38084c7fdc2f24ae0acedbfa",
+  "operations": [
+    {
+      "start": 2,
+      "end": 3,
+      "new": [
+        "// Bloco OPCIONAL `depth` no JSON da sala. Sem bloco: o runtime usa volume+sombra padr\u00e3o sem gravar/reescrever a sala.\n"
+      ]
+    },
+    {
+      "start": 12,
+      "end": 12,
+      "new": [
+        "\n",
+        "/** Fallback visual de runtime/editor: volume e sombra ativos, sem escrever `depth` nos mapas. */\n",
+        "export const depthPadrao = () => ({\n",
+        "  versao: DEPTH_VERSAO,\n",
+        "  volume: { ativo: true, forca: 1, espessura: 2, sombra: true, ambiente: true },\n",
+        "  parallax: { ativo: false, substituiFundo: false, camadas: [] },\n",
+        "});\n"
+      ]
+    }
+  ]
+}
