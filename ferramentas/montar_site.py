@@ -8,6 +8,9 @@ PACKAGE = ROOT / 'limo_publicacao.zip'
 OUT = ROOT / 'publicacao'
 with zipfile.ZipFile(PACKAGE) as archive:
     names = archive.namelist()
+    if len(names) != len(set(names)):
+        duplicates = sorted({name for name in names if names.count(name) > 1})
+        raise SystemExit(f'Pacote contém caminhos duplicados: {duplicates}')
     required = {'index.html', 'jogo/index.html', 'jogo/js/main.js', 'jogo/js/build-profile.js'}
     if not required.issubset(names):
         raise SystemExit('Pacote incompleto: faltam arquivos essenciais')
