@@ -1,7 +1,7 @@
 {
   "path": "js/render/renderer.js",
-  "base_sha256": "3ead21e85d849bd6e2d81f501e86b43e04e559c233412b571d7c5ce60298e17b",
-  "result_sha256": "f67f5080d04e8f62912acbaddb8467b57f90e2c66b254b75fbac8d31d559b64c",
+  "base_sha256": "f968f9fc576778d9c3cc68ab8db3afdd40ccae9f8d1db128beca24ca02b29cc1",
+  "result_sha256": "e2c376dbb97b9c407aea760f14fd5e000db7010e06db6e42978493c90d1712a4",
   "operations": [
     {
       "start": 26,
@@ -11,26 +11,26 @@
       ]
     },
     {
-      "start": 550,
-      "end": 551,
+      "start": 567,
+      "end": 568,
       "new": [
         "    const depthSala = depthEfetivaDaSala(game.roomData?.id, game.roomData?.depth);\n",
         "    const dep = this._profundidade(depthSala, this._tema, dbgR, { W: mapa.pixelWidth, H: mapa.pixelHeight });\n"
       ]
     },
     {
-      "start": 776,
-      "end": 777,
+      "start": 793,
+      "end": 794,
       "new": [
-        "   * ORGANIC DEPTH (2.5D, v1.38): estado efetivo da sala; sem `depth`, usa o padrão visual volume+sombra.\n"
+        "   * ORGANIC DEPTH (2.5D): volume/sombra padrão do site; parallax apenas explícito ou na Câmara inicial.\n"
       ]
     },
     {
-      "start": 781,
-      "end": 782,
+      "start": 799,
+      "end": 807,
       "new": [
-        "    if (this.config.render.depth === false) return null;\n",
-        "    // Salas antigas também recebem o volume/sombra visual padrão, sem tocar no JSON delas.\n",
+        "    if (this.config.render.depth === false || this.config.render.depth?.ativo === false) return null;\n",
+        "    // Sem override local, o site mantém volume/sombra sem parallax; a Câmara inicial recebe o preset Raízes.\n",
         "    if (raw == null) { this._depthDefault ||= depthPadrao(); raw = this._depthDefault; }\n",
         "    if (typeof raw !== 'object' || Array.isArray(raw)) return null;\n"
       ]

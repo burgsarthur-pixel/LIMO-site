@@ -1,48 +1,34 @@
 {
   "path": "js/render/depth-config.js",
-  "base_sha256": "8faf27eaf354791880a375dd5108ba5c8e42957b33ff61f305c1a6fe6e5b4149",
-  "result_sha256": "4e1bcc56792ba8254e9415c26a6f6d7da1d130a5aeac5b6de567170d68b90849",
+  "base_sha256": "981754d47e378394f966a28756f49ca6545ae213a5ddffc33e41da5ef0734533",
+  "result_sha256": "0df4003df1250b3f668d6a5805caaf93a470261e2b5595b70589c7b64084f265",
   "operations": [
     {
       "start": 2,
       "end": 3,
       "new": [
-        "// Bloco OPCIONAL `depth` no JSON da sala. Sem bloco: o runtime usa volume+sombra padrão sem gravar/reescrever a sala.\n"
+        "// Bloco `depth` no JSON da sala é um override visual; o site usa volume/sombra padrão e parallax apenas na Câmara inicial ou quando configurado.\n"
       ]
     },
     {
-      "start": 12,
-      "end": 12,
+      "start": 34,
+      "end": 35,
       "new": [
+        "export const presetSoVolume = () => ({ versao: DEPTH_VERSAO, volume: { ativo: true, forca: 1, espessura: 2, sombra: true, ambiente: true }, parallax: { ativo: false, substituiFundo: false, camadas: [] } });\n",
         "\n",
-        "/** Fallback visual de runtime/editor: volume e sombra ativos, sem escrever `depth` nos mapas. */\n",
+        "/** Fallback visual do site: volume e sombra ativos, sem parallax nem alteração dos JSONs. */\n",
         "export const depthPadrao = () => ({\n",
         "  versao: DEPTH_VERSAO,\n",
         "  volume: { ativo: true, forca: 1, espessura: 2, sombra: true, ambiente: true },\n",
         "  parallax: { ativo: false, substituiFundo: false, camadas: [] },\n",
-        "});\n"
-      ]
-    },
-    {
-      "start": 32,
-      "end": 32,
-      "new": [
+        "});\n",
         "\n",
-        "// A Câmara começa com o preset Raízes sem gravá-lo no mapa ou no save. O objeto estável\n",
-        "// evita renormalizar a configuração em todo quadro (o renderer usa WeakMap por identidade).\n",
+        "// Câmara inicial: preserva o preset autoral de Raízes sem gravá-lo no mapa ou no save.\n",
         "const PRESET_RAIZES_INICIAL = PRESETS.raizes();\n",
-        "/** Configuração efetiva: mantém sempre qualquer bloco autoral; só injeta o preset se a sala inicial não tiver `depth`. */\n",
         "export function depthEfetivaDaSala(roomId, raw) {\n",
         "  if (raw != null) return raw;\n",
         "  return roomId === 'raizes_camara' ? PRESET_RAIZES_INICIAL : null;\n",
         "}\n"
-      ]
-    },
-    {
-      "start": 70,
-      "end": 70,
-      "new": [
-        "  // Um bloco depth ativa volume/sombra por padrão; só `ativo:false` ou `sombra:false` os desliga explicitamente.\n"
       ]
     },
     {
