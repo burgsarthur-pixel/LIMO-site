@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c1715">
+<meta name="theme-color" content="#09152d">
 <meta name="description" content="Conheça LIMO, um metroidvania em desenvolvimento. Jogue o protótipo no navegador.">
 <title>LIMO · O Deus Adormecido</title>
 <style>
@@ -21,6 +21,26 @@ main {flex:1;display:flex;align-items:center;justify-content:center;padding:56px
 .description {font-family:system-ui,-apple-system,sans-serif;color:#d1dbc8;line-height:1.75;max-width:410px;margin:0 auto 28px;font-size:16px}.play {display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:12px 22px;color:#112219;background:#c9ddb9;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px;border:3px solid #e7f3dd;box-shadow:5px 5px 0 #465d48;transition:transform .12s,box-shadow .12s}.play:hover,.play:focus-visible {background:#ecf8df;transform:translate(2px,2px);box-shadow:3px 3px 0 #465d48}.play:focus-visible {outline:3px solid white;outline-offset:7px}.arrow {font-size:17px;line-height:1}.note {margin:23px 0 0;color:#b4c5af;font-size:11px;line-height:1.8} footer {padding:18px 0 22px;border-top:2px solid #60766055;text-align:center;color:#a5b8a2;font-size:10px;line-height:1.6;letter-spacing:.09em}
 @media(max-width:480px) {header,footer{width:calc(100% - 32px)}header{font-size:9px;letter-spacing:.08em;padding:18px 0}.brand{letter-spacing:.15em}main{padding:48px 20px}.hero{padding:30px 18px 32px}.eyebrow{font-size:9px;letter-spacing:.11em}.description{font-size:15px}.subtitle{letter-spacing:.14em}.play{width:100%;max-width:270px}.scene{width:auto;min-width:100%;left:50%;transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.play{transition:none}}
+
+/* Identidade da RUHTRA: azul-noite e branco, preservando a arte e o jogo. */
+:root {--bg:#09152d;--ink:#f3f6ff;--dim:#bac6df;--line:#8494b5;--accent:#f3f6ff;--dark:#101f3b}
+html,body {background:#09152d}
+.scene {filter:hue-rotate(105deg) saturate(.65) brightness(.72)}
+.page:after {background:linear-gradient(180deg,rgba(7,16,35,.45),rgba(9,18,39,.18) 38%,rgba(7,16,35,.46))}
+header {border-color:#96a9d255;color:#d5def1}.brand{color:#f5f7ff}
+.status{color:#cbd7ec}.dot{background:#dbe7ff;box-shadow:0 0 0 3px #354561}
+.header-right{display:flex;align-items:center;justify-content:flex-end;gap:20px;min-width:0}
+.studio-symbol{display:block;width:55px;height:auto;flex:none}
+.hero{background:rgba(12,24,48,.93);border-color:#a7b8d9;outline-color:#172745;box-shadow:8px 8px 0 #050c1d,inset 0 0 0 4px #273856}
+.hero:before,.hero:after{background:#d5e1f7;box-shadow:3px 3px 0 #33496a}
+.eyebrow{color:#c7d5ee}.title{filter:brightness(0) invert(1) drop-shadow(4px 4px 0 #43577c)}
+.subtitle{color:#eef3ff}.divider,.divider:before,.divider:after{background:#adbfdf}
+.description{color:#d8e2f1}.note{color:#bfcce2}
+.play{background:#f2f6ff;color:#10203e;border-color:white;box-shadow:5px 5px 0 #4a5c7a}
+.play:hover,.play:focus-visible{background:#dce8ff;box-shadow:3px 3px 0 #4a5c7a}
+footer{border-color:#96a9d244;color:#b7c6df}
+@media(max-width:480px){.header-right{gap:10px}.studio-symbol{width:43px}.status{font-size:8px;letter-spacing:.04em}.hero{background:rgba(12,24,48,.95)}}
+
 </style>
 </head>
 <body>
@@ -37,7 +57,7 @@ main {flex:1;display:flex;align-items:center;justify-content:center;padding:56px
 <path fill="#172e22" d="M0 180H12V172H19V166H24V176H29V167H34V158H39V172H43V181H50V171H56V164H61V176H67V186H73V178H79V171H84V184H89V192H96V200H0ZM320 180H308V172H301V166H296V176H291V167H286V158H281V172H277V181H270V171H264V164H259V176H253V186H247V178H241V171H236V184H231V192H224V200H320Z"/>
 <g fill="#8bab82" opacity=".7"><rect x="16" y="143" width="3" height="3"/><rect x="24" y="133" width="2" height="2"/><rect x="42" y="150" width="2" height="2"/><rect x="294" y="143" width="3" height="3"/><rect x="281" y="132" width="2" height="2"/><rect x="271" y="152" width="2" height="2"/></g>
 </svg>
-<header><span class="brand">LIMO</span><span class="status"><span class="dot" aria-hidden="true"></span> UM MUNDO A DESCOBRIR</span></header>
+<header><span class="brand">LIMO</span><span class="header-right"><span class="status"><span class="dot" aria-hidden="true"></span> UM MUNDO A DESCOBRIR</span><svg class="studio-symbol" viewBox="0 0 401 369" role="img" aria-label="Símbolo do estúdio RUHTRA" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M61 303 L61 305 L69 313 L84 325 L96 333 L111 341 L113 341 L118 344 L135 350 L138 350 L147 353 L151 353 L152 354 L166 355 L167 356 L191 356 L192 355 L209 354 L219 351 L216 350 L190 333 L188 333 L183 329 L173 324 L165 318 L138 302 L113 284 L104 279 L99 274 L94 271 L91 272 Z M107 257 L107 258 L115 265 L128 273 L134 278 L137 279 L143 284 L149 287 L155 292 L173 302 L178 306 L206 322 L211 326 L241 344 L250 341 L275 327 L299 307 L311 293 L319 280 L323 276 L325 270 L331 260 L331 258 L321 263 L316 264 L305 269 L302 269 L299 271 L289 272 L288 273 L282 273 L281 274 L255 275 L254 274 L246 274 L245 273 L234 272 L208 264 L184 251 L166 237 L148 217 L145 218 Z M259 123 L227 124 L227 131 L243 131 L244 130 L247 131 L246 134 L227 159 L228 165 L230 164 L253 164 L254 163 L261 163 L261 157 L260 156 L251 156 L250 157 L241 157 L240 156 L241 153 L259 129 Z M55 74 L50 79 L48 83 L37 97 L25 121 L17 145 L15 160 L14 161 L14 168 L13 169 L13 203 L14 204 L15 219 L16 220 L18 231 L21 238 L22 244 L34 270 L49 291 L49 290 L138 202 L130 187 L124 169 L124 166 L121 157 L120 143 L119 142 L120 139 L119 137 L120 136 L119 134 L118 134 L58 195 L56 194 L53 185 L53 180 L52 179 L52 175 L50 169 L49 155 L48 154 L48 111 L49 110 L49 102 L50 101 L51 90 L53 84 L53 79 Z M278 67 L279 77 L292 77 L293 76 L304 76 L305 77 L300 85 L296 89 L278 114 L278 121 L279 122 L293 122 L294 121 L316 121 L317 120 L324 120 L324 111 L323 110 L319 110 L318 111 L296 111 L295 110 L321 74 L321 66 Z M183 18 L153 19 L152 20 L143 21 L139 23 L128 25 L100 37 L95 41 L81 49 L73 73 L73 76 L70 85 L70 89 L68 94 L68 100 L67 101 L66 122 L65 123 L65 144 L66 145 L66 156 L67 157 L67 160 L68 160 L68 159 L122 106 L128 84 L142 57 L159 37 L176 22 Z M384 12 L341 14 L341 24 L364 23 L365 22 L368 23 L341 59 L341 69 L346 69 L347 68 L386 67 L386 57 L374 57 L373 58 L358 58 L357 57 L384 21 Z"/></svg></span></header>
 <main><section class="hero" aria-labelledby="title"><p class="eyebrow">✦ &nbsp; Um metroidvania em desenvolvimento &nbsp; ✦</p>
 <h1 id="title" style="margin:0"><svg class="title" viewBox="0 0 83 25" role="img" aria-labelledby="logo-label" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><title id="logo-label">LIMO</title><g fill="#e2efd5"><path d="M2 2h4v17h10v4H2z"/><path d="M20 2h4v21h-4z"/><path d="M29 2h4v4h4v4h4V6h4V2h4v21h-4V10h-4v4h-4v-4h-4v13h-4z"/><path fill-rule="evenodd" d="M55 2h19v4h4v13h-4v4H55v-4h-4V6h4zm1 5v11h17V7z"/></g></svg></h1>
 <p class="subtitle">O Deus Adormecido</p><div class="divider" aria-hidden="true"></div>
