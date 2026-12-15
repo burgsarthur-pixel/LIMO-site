@@ -62,6 +62,7 @@ with zipfile.ZipFile(PACKAGE) as archive:
 # As páginas do site são fontes da cópia isolada e prevalecem sobre o pacote.
 shutil.copyfile(ROOT / 'index.html', OUT / 'index.html')
 shutil.copyfile(PAGE_SOURCE, OUT / 'cenas.html')
+shutil.copyfile(ROOT / 'inicio.css', OUT / 'inicio.css')
 
 # Reconstrói os arquivos de imagem a partir dos fragmentos versionados.
 images = OUT / 'imagens'
