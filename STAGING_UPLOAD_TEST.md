@@ -1,1 +1,1 @@
-Temporary transport probe; this file can be replaced or deleted after a verified upload.
+Staging upload channel verified; this tracked note can be replaced by the actual staging documentation.
