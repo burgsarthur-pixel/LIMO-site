@@ -58,6 +58,8 @@ footer p:last-child{color:#b8d1bb9c}
 @media(max-width:380px){.shell{width:calc(100% - 28px)}.masthead{gap:8px}.brand{gap:7px}.brand .limo-mark{width:48px}.brand .studio-mark{width:20px;height:19px}.brand span{font-size:8px;letter-spacing:.16em}.head-actions{gap:8px}.head-actions a{font-size:9px}.head-actions a:last-child{padding:8px 9px}.intro{padding-top:58px}.intro h1{font-size:clamp(39px,12vw,48px)}.caption{padding:20px}.actions{gap:8px}.button{padding-inline:11px;font-size:9px}footer{align-items:flex-start;flex-direction:column;gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.card:hover{transform:none}}
 </style>
+<link rel="stylesheet" href="galeria.css">
+<script src="galeria.js" defer></script>
 </head>
 <body>
 <header class="shell masthead">
@@ -71,6 +73,13 @@ footer p:last-child{color:#b8d1bb9c}
 <article class="card"><figure><img src="imagens/cena-01.webp" alt="Limo em uma câmara subterrânea escura, entre raízes, uma plataforma suspensa e o chão irregular." width="480" height="864" loading="eager"><figcaption class="caption"><p class="kicker">Cena 01</p><h2>Um caminho na penumbra</h2><p>Limo atravessa uma passagem de pedra escura, com formas orgânicas e plataformas suspensas ao redor.</p></figcaption></figure></article>
 <article class="card"><figure><img src="imagens/cena-02.webp" alt="Limo junto ao chão de uma câmara subterrânea; ao lado, um brilho violeta ilumina parte da passagem." width="480" height="864" loading="lazy"><figcaption class="caption"><p class="kicker">Cena 02</p><h2>Um brilho entre as sombras</h2><p>Uma luz violeta surge na câmara enquanto Limo segue por uma passagem entre paredes e plataformas.</p></figcaption></figure></article>
 </section>
+<dialog class="scene-viewer" id="scene-viewer" aria-labelledby="viewer-title">
+<div class="viewer-panel">
+<div class="viewer-topline"><span class="viewer-status" id="viewer-status" aria-live="polite" aria-atomic="true"></span><button class="viewer-control viewer-close" type="button" aria-label="Fechar imagem ampliada">Fechar <span aria-hidden="true">×</span></button></div>
+<div class="viewer-image-wrap"><img class="viewer-image" id="viewer-image" alt=""></div>
+<div class="viewer-bottomline"><h2 id="viewer-title"></h2><div class="viewer-navigation"><button class="viewer-control" id="viewer-previous" type="button" aria-label="Ver cena anterior">← <span>Anterior</span></button><button class="viewer-control" id="viewer-next" type="button" aria-label="Ver próxima cena"><span>Próxima</span> →</button></div></div>
+</div>
+</dialog>
 <section class="closing" aria-label="Próximos passos"><p>As cenas são do protótipo em desenvolvimento.</p><div class="actions"><a class="button" href="index.html">Voltar ao início</a><a class="button primary" href="jogo/">Jogar o protótipo ↗</a></div></section>
 </main>
 <footer class="shell"><p>UMA CRIAÇÃO RUHTRA</p><p>LIMO · Um mundo a descobrir</p></footer>
