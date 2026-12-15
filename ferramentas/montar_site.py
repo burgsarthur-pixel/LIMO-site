@@ -62,7 +62,10 @@ with zipfile.ZipFile(PACKAGE) as archive:
 # As páginas do site são fontes da cópia isolada e prevalecem sobre o pacote.
 shutil.copyfile(ROOT / 'index.html', OUT / 'index.html')
 shutil.copyfile(PAGE_SOURCE, OUT / 'cenas.html')
-shutil.copyfile(ROOT / 'inicio.css', OUT / 'inicio.css')
+for asset in ('inicio.css', 'experiencia.js', 'galeria.css', 'galeria.js'):
+    if not (ROOT / asset).is_file():
+        raise SystemExit(f'Falta o recurso necessário: {asset}')
+    shutil.copyfile(ROOT / asset, OUT / asset)
 
 # Reconstrói os arquivos de imagem a partir dos fragmentos versionados.
 images = OUT / 'imagens'
