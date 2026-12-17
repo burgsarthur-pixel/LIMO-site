@@ -1,6 +1,6 @@
 {
-  "source": "output/LIMO-site-montagem-experimental-20261215/publicacao/jogo",
-  "count": 568,
+  "source": "ZIP fornecido por Artur, 2026-12-16; pacote runtime do jogo",
+  "count": 573,
   "files": [
     {
       "path": "assets/audio/amb/amb_evt__jardim_1.ogg",
@@ -1998,6 +1998,16 @@
       "bytes": 6057
     },
     {
+      "path": "assets/estudio/ruhtra_atlas.json",
+      "sha256": "3a00319a16ee33ad5a2663a952bb817b3d9cd823933f7016c48488914bd1565c",
+      "bytes": 1731
+    },
+    {
+      "path": "assets/estudio/ruhtra_atlas.png",
+      "sha256": "80c2a4b337080f96dabd6e611afca5382d53a7c10134e2b853c20eb027f3fdd2",
+      "bytes": 23496
+    },
+    {
       "path": "assets/sprites/muda_aracnidea_19x19.png",
       "sha256": "ef190c1a894738d3ae20ab994de743de5f2ad68c1fc55ff9141fccba1b8367ed",
       "bytes": 716
@@ -2064,8 +2074,8 @@
     },
     {
       "path": "css/base.css",
-      "sha256": "9511c4ef069dcc61239961a9f0c6bff40f0a794f74ead68f31f3e24de61018f6",
-      "bytes": 2018
+      "sha256": "7803e21d7a5288a19005d0ef1482ed0169f5851ebe3fc0e3304731e37567b985",
+      "bytes": 2279
     },
     {
       "path": "css/controls.css",
@@ -2088,9 +2098,14 @@
       "bytes": 14285
     },
     {
+      "path": "css/intro.css",
+      "sha256": "ee508ac27ad71adf19d00a78cba367a66d7d93912fd68311213921edb94996fe",
+      "bytes": 689
+    },
+    {
       "path": "css/tema-hk.css",
-      "sha256": "54b7bf9e8ad2feaf8e18a541eabfa5baf116b1305bddad46be349360c6215d3a",
-      "bytes": 30435
+      "sha256": "42c7b164fb896ed9d92b615decef75e0e0c4119b96a4c36e0d93a6d7c3b78359",
+      "bytes": 30908
     },
     {
       "path": "css/ui.css",
@@ -2259,8 +2274,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "47db6718b4f7a641b898d83dc6b8111884213dc4af1cbee156ab89358ae248f4",
-      "bytes": 15617
+      "sha256": "3b489d3036aef123ce7304b4dd0c8d90d5d44b8367ae83af6edf6fc2416e8a32",
+      "bytes": 15853
     },
     {
       "path": "js/build-profile.js",
@@ -2269,8 +2284,8 @@
     },
     {
       "path": "js/config.js",
-      "sha256": "98aac5d2d47a6123e35a320596cf491550ad6bfd2fb072891fb1dc999ebf6e1d",
-      "bytes": 15789
+      "sha256": "6f1d3b429aa01b62462e9faf2dccf259a53aa85ec2a607cf49723d7618580825",
+      "bytes": 15934
     },
     {
       "path": "js/core/ambience.js",
@@ -2309,8 +2324,8 @@
     },
     {
       "path": "js/core/input.js",
-      "sha256": "91056a9c9163dd2761c2e65778baf356efebeb6088d35154191506955f2cc2ec",
-      "bytes": 13310
+      "sha256": "0f99d52000e562255ab8ac19d4e5998cee160f2b6142933eeeb62797a5c1fb58",
+      "bytes": 13449
     },
     {
       "path": "js/core/logger.js",
@@ -2514,8 +2529,8 @@
     },
     {
       "path": "js/main.js",
-      "sha256": "519af4eb81727d0ab84dc817e30bd8715375c876c2359c37be386b345de81ad8",
-      "bytes": 18563
+      "sha256": "bd88edf2382cf22537c892236aa0da68da1ad59463c3c0bf9b85e52273e48709",
+      "bytes": 19331
     },
     {
       "path": "js/render/biome-theme.js",
@@ -2539,13 +2554,13 @@
     },
     {
       "path": "js/render/depth-parallax.js",
-      "sha256": "6d913e64a2fa3da4598821585834306e200b8b0a625c071c5e1096b2dd21a478",
-      "bytes": 12571
+      "sha256": "71442084baac509c29d354c9f20172a20befb0775ed9d82c1d796a5f1e39e636",
+      "bytes": 13239
     },
     {
       "path": "js/render/depth-volume.js",
-      "sha256": "32f84b61d92d0becfabda80398064adb79c3ac167d16b88d66bf6b1636f58dcc",
-      "bytes": 10360
+      "sha256": "8481d0d8255a149419742b243e562bc02405a0539fe0c490892ad4b349c260e3",
+      "bytes": 10935
     },
     {
       "path": "js/render/devorador-art.js",
@@ -2634,8 +2649,8 @@
     },
     {
       "path": "js/render/tile-art.js",
-      "sha256": "1f2bcd4b9ac7b07f803d87bac9501fc67b79f9f1dc05823e70aa17fd435555cc",
-      "bytes": 28734
+      "sha256": "205831429ad7b2368bd0af3debe15d58521a02c4059ec1ac84ff3fd13df1ff4e",
+      "bytes": 32982
     },
     {
       "path": "js/render/tile-graphics.js",
@@ -2679,8 +2694,8 @@
     },
     {
       "path": "js/ui/canvas-pause-menu.js",
-      "sha256": "bc9d839b6e3423215f89226471f01a3766a04e23ba3db3fb94e5e165d8163398",
-      "bytes": 6342
+      "sha256": "9f05ff30332d38bb1ac34c95d4748e6f73fdfad2aed02c9b004a324ab6e60e6a",
+      "bytes": 6484
     },
     {
       "path": "js/ui/canvas-story-card.js",
@@ -2708,14 +2723,24 @@
       "bytes": 8012
     },
     {
+      "path": "js/ui/intro-estudio-atlas.js",
+      "sha256": "ad75e7320dc5d4fe5fa6498b7757eec7e78786e0723d289dc00a6b86d091fe6b",
+      "bytes": 2194
+    },
+    {
+      "path": "js/ui/intro-estudio.js",
+      "sha256": "70d52803fb4db1bfa1f62915cefb9b0a072472ee85261af9211be0589d000d6c",
+      "bytes": 15382
+    },
+    {
       "path": "js/ui/progressao.js",
       "sha256": "d8e6478378e1167e8ae04644089d8e3f05aad899563670e084d562943b22e566",
       "bytes": 3547
     },
     {
       "path": "js/ui/screens.js",
-      "sha256": "b51e3959ea0e822b61eff54b6eead884a8ef79d8f6509e2d6bb6f322d4a80853",
-      "bytes": 6377
+      "sha256": "d36c92b7ae66e390839d53f19e5f2204423e0255454ca4b9702d1b63218c3ab7",
+      "bytes": 7578
     },
     {
       "path": "js/ui/title-art.js",
@@ -2734,8 +2759,8 @@
     },
     {
       "path": "js/ui/world-map.js",
-      "sha256": "02165ab92de39f49805e65eb8a217989ef35d02b5dcc104f73e130688b9d84ba",
-      "bytes": 39002
+      "sha256": "6de5f3b183b9235434acb8e9297eea2340602ae6803209dbce7c88e08648dc63",
+      "bytes": 39019
     },
     {
       "path": "js/version.js",
