@@ -1,0 +1,20 @@
+.viewer-trigger{display:block;width:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;text-align:inherit;cursor:zoom-in}
+.viewer-trigger:focus-visible,.viewer-control:focus-visible{outline:3px solid #83c3c4;outline-offset:4px;position:relative;z-index:1}
+.scene-viewer{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(1100px,calc(100vw - 32px));max-width:none;max-height:min(94vh,94dvh);margin:0;padding:clamp(14px,2vw,24px);overflow:auto;border:1px solid #83c3c47a;background:#0b1512;color:#edf5ee;box-shadow:0 24px 100px #000b}
+.scene-viewer::backdrop{background:#020706eF;backdrop-filter:blur(5px)}
+.viewer-panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-height:0}
+.viewer-topline,.viewer-bottomline,.viewer-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.viewer-status{min-height:24px;color:#c2d4c5;font-size:13px;line-height:1.5}
+.viewer-control{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid #83c3c47a;background:#101c19;color:#edf5ee;font:700 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.viewer-control:hover{border-color:#83c3c4;background:#172722;color:#fff}
+.viewer-close{border-color:#b8d1bb70}
+.viewer-image-wrap{display:grid;place-items:center;min-height:0;overflow:hidden;background:radial-gradient(ellipse at center,#16251e,#080d0b 80%)}
+.viewer-image{display:block;width:auto;height:auto;max-width:100%;max-height:min(70vh,70dvh);object-fit:contain;image-rendering:pixelated}
+.viewer-bottomline{flex-wrap:wrap}
+.viewer-bottomline h2{margin:0;font:400 clamp(20px,3vw,30px)/1.2 Georgia,"Iowan Old Style","Palatino Linotype",serif;color:#edf5ee}
+.viewer-navigation{justify-content:flex-end}
+.scene-viewer[data-fallback]{inset:0;width:100%;height:100%;max-width:none;max-height:none;transform:none;padding:3vh 2vw;border:0;background:#07100ef5;display:grid;place-items:center}
+.scene-viewer[data-fallback] .viewer-panel{width:min(1100px,100%);max-height:94vh}
+html.viewer-open{overflow:hidden}
+@media(max-width:600px){.scene-viewer{width:calc(100vw - 20px);max-height:96vh;max-height:96dvh;padding:12px}.viewer-panel{gap:8px}.viewer-image{max-height:68vh;max-height:68dvh}.viewer-status{font-size:12px}.viewer-control{padding:8px 10px}.viewer-bottomline h2{flex:1 1 100%}.viewer-navigation{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.scene-viewer::backdrop{backdrop-filter:none}.viewer-control,.viewer-trigger{scroll-behavior:auto;transition:none}}
