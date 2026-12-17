@@ -30,8 +30,8 @@ with zipfile.ZipFile(PACKAGE) as archive:
     # bases pertencem a outra revisão do jogo.
     manifest = json.loads((ROOT / 'jogo-publicacao.manifest.json').read_text(encoding='utf-8'))
     manifest_files = manifest.get('files')
-    if not isinstance(manifest_files, list) or manifest.get('count') != 568 or len(manifest_files) != 568:
-        raise SystemExit('Manifesto do jogo inválido: esperados 568 arquivos')
+    if not isinstance(manifest_files, list) or manifest.get('count') != 573 or len(manifest_files) != 573:
+        raise SystemExit('Manifesto do jogo inválido: esperados 573 arquivos')
     expected_game = {}
     for entry in manifest_files:
         if not isinstance(entry, dict) or not isinstance(entry.get('path'), str):
